@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durgesh Kr. Mandal | Senior Accounts Executive Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Vibrant Mesh Gradient */
+        .mesh-header {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 10s infinite;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 400px; height: 400px; background: #7c3aed; }
+        .blob-2 { bottom: -10%; right: -10%; width: 350px; height: 350px; background: #db2777; animation-delay: 2s; }
+        .blob-3 { top: 40%; left: 40%; width: 300px; height: 300px; background: #2563eb; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Glassmorphism */
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .glass-light {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Section Styling */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+        }
+
+        /* Timeline Connector */
+        .timeline-line {
+            position: absolute;
+            left: 28px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #cbd5e1;
+            z-index: 0;
+        }
+
+        /* Hover Effects */
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Floating Export Button -->
+    <button onclick="window.print()" class="fixed bottom-8 right-8 z-50 bg-slate-900 text-white p-4 rounded-full shadow-2xl hover:bg-slate-800 transition-all hover:scale-110 group print:hidden border border-slate-700">
+        <i data-lucide="download" class="w-6 h-6"></i>
+        <span class="absolute right-full mr-3 top-3 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Save Portfolio</span>
+    </button>
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-2 rounded-lg text-white">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-800">Durgesh<span class="text-indigo-600">.Portfolio</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+                    <a href="#summary" class="hover:text-indigo-600 transition-colors">Executive Summary</a>
+                    <a href="#expertise" class="hover:text-indigo-600 transition-colors">Expertise</a>
+                    <a href="#timeline" class="hover:text-indigo-600 transition-colors">Career Timeline</a>
+                    <a href="#projects" class="hover:text-indigo-600 transition-colors">Key Projects</a>
+                    <a href="#ai-insights" class="flex items-center gap-1 text-purple-600 hover:text-purple-700 transition-colors"><i data-lucide="sparkles" class="w-4 h-4"></i> AI Analysis</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="mesh-header pt-24 pb-32 text-white">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Profile Photo -->
+                <div class="relative group flex-shrink-0">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative w-56 h-56 rounded-full overflow-hidden border-4 border-white/20 shadow-2xl bg-slate-800 flex items-center justify-center">
+                        <img src="https://ui-avatars.com/api/?name=Durgesh+Mandal&background=0f172a&color=fff&size=256&font-size=0.33&bold=true&length=2" alt="Durgesh Kumar Mandal" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-emerald-500 w-6 h-6 rounded-full border-4 border-slate-900 shadow-md animate-pulse"></div>
+                </div>
+
+                <!-- Intro Text -->
+                <div class="text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/20 mb-6">
+                        <span class="text-xs font-bold tracking-wide uppercase text-cyan-300">Senior Accounts Executive</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight tracking-tight">
+                        Durgesh Kr. Mandal
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-8 max-w-2xl font-light leading-relaxed">
+                        A seasoned financial professional with a proven track record in <strong class="text-white">Statutory Compliance (GST/EPF)</strong>, <strong class="text-white">Multi-Unit Auditing</strong>, and <strong class="text-white">Fund Management</strong>. Transforming financial operations for Parivar Seva Sanstha across 29 locations.
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                        <div class="glass-dark px-6 py-3 rounded-xl flex items-center gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-cyan-400"></i> New Delhi
+                        </div>
+                        <div class="glass-dark px-6 py-3 rounded-xl flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-cyan-400"></i> +91 7982197537
+                        </div>
+                        <div class="glass-dark px-6 py-3 rounded-xl flex items-center gap-3">
+                            <i data-lucide="building" class="w-5 h-5 text-cyan-400"></i> Parivar Seva Sanstha
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Key Metrics Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-6 rounded-2xl shadow-lg border-b-4 border-indigo-500">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Clinics Managed</p>
+                <p class="text-3xl font-extrabold text-slate-800">29 Units</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg border-b-4 border-purple-500">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Audit Status</p>
+                <p class="text-3xl font-extrabold text-slate-800">Zero Pending</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg border-b-4 border-emerald-500">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">EPF Settlements</p>
+                <p class="text-3xl font-extrabold text-slate-800">96+ Processed</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg border-b-4 border-orange-500">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Experience</p>
+                <p class="text-3xl font-extrabold text-slate-800">4+ Years</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Summary Section -->
+    <section id="summary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <h2 class="text-3xl font-bold text-slate-900 section-title">Executive Summary</h2>
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 leading-relaxed text-lg text-slate-600">
+            <p class="mb-6">
+                I am a dedicated Senior Accounts Executive with comprehensive experience in managing end-to-end financial operations for non-profit healthcare units. My expertise spans across <strong>Financial Accounting, Statutory Compliance (GST & PF), Internal Auditing, and Fund Flow Management</strong>.
+            </p>
+            <p class="mb-6">
+                In my current tenure, I have successfully taken full ownership of the <strong>CSMP (Contraceptive Social Marketing Program)</strong> financials, ensuring 100% compliance with audit requirements. I played a pivotal role in resolving legacy GST notices, streamlining the "Super Stockist" model, and detecting revenue leakages in remote clinic units like Bhilwara and Udaipur.
+            </p>
+            <p>
+                My proactive approach to <strong>Process Automation</strong> and <strong>Documentation</strong> has significantly reduced turnaround times for vendor payments and statutory filings. I am committed to leveraging my skills in financial analysis and compliance to drive organizational growth and fiscal discipline.
+            </p>
+        </div>
+    </section>
+
+    <!-- Core Competencies / Expertise -->
+    <section id="expertise" class="bg-slate-50 py-20 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-slate-900 section-title">Core Competencies</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Competency 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-card border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+                        <i data-lucide="calculator" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Financial Operations</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500 mt-0.5"></i> Trial Balance Finalization</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500 mt-0.5"></i> Fund Flow & Budgeting</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500 mt-0.5"></i> Inter-branch Reconciliation (29 Units)</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500 mt-0.5"></i> Fixed Assets Management</li>
+                    </ul>
+                </div>
+
+                <!-- Competency 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-card border border-slate-100">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6">
+                        <i data-lucide="scale" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Statutory Compliance</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-purple-500 mt-0.5"></i> GST Filing (GSTR-1, 3B, 9, 9C)</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-purple-500 mt-0.5"></i> GST Litigation & Notice Handling</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-purple-500 mt-0.5"></i> EPF Trust Management & Settlements</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-purple-500 mt-0.5"></i> TDS & RCM Calculations</li>
+                    </ul>
+                </div>
+
+                <!-- Competency 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-card border border-slate-100">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 mb-6">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Audit & Assurance</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i> Internal Audit (Revenue/Expense)</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i> Ledger Scrutiny & Correction</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i> Stock & Inventory Verification</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i> Audit Query Resolution (Zero Pending)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Career Timeline -->
+    <section id="timeline" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <h2 class="text-3xl font-bold text-slate-900 section-title">Professional Journey</h2>
+        
+        <div class="relative mt-8">
+            <div class="timeline-line"></div>
+
+            <!-- Role 1: April 2025 - Present (NEW) -->
+            <div class="relative pl-16 pb-16 group">
+                <div class="absolute left-[18px] top-0 w-6 h-6 bg-teal-500 rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-teal-200 transition-colors">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Senior Accounts Executive</h3>
+                            <p class="text-slate-500 font-medium">Parivar Seva Sanstha | April 2025 – Present</p>
+                        </div>
+                        <span class="bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-xs font-bold uppercase mt-2 md:mt-0">Current Role</span>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mt-6">
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-teal-500"></i> Recent Contributions</h4>
+                            <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm leading-relaxed">
+                                <li><strong>CSMP Financial Leadership:</strong> Ported FY 25-26 opening balances for CSMP HO and North Sundry Debtors. Finalized detailed Trial Balances for North, Rajasthan, Odisha & West Bengal.</li>
+                                <li><strong>Audit Excellence:</strong> Achieved "Zero Pending" status for all CSMP audit queries (internal & statutory) by May 2025. Resolved complex SPM allocation and freight charge discrepancies.</li>
+                                <li><strong>GST & Compliance:</strong> Managed GST transition for IFA tablets. Filed GSTR-1 & 3B for 4 registrations. Calculated 13% interest on PF contributions and finalized SE-6 sheets for FY 25-26.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-amber-500"></i> Key Achievements (2025-26)</h4>
+                            <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm leading-relaxed">
+                                <li><strong>Revenue Recovery:</strong> Detected and rectified critical revenue shortfalls in Bhilwara (May '25) and Udaipur (Jan '26) clinics.</li>
+                                <li><strong>Process Standardization:</strong> Developed and implemented new workflow protocols for CSMP processes.</li>
+                                <li><strong>System Improvement:</strong> Rectified asset group entries and finalized Fixed Asset details for FY 25-26 across all locations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role 2: April 2024 - March 2025 -->
+            <div class="relative pl-16 pb-16 group">
+                <div class="absolute left-[18px] top-0 w-6 h-6 bg-indigo-600 rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-indigo-200 transition-colors">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Senior Assistant - Accounts</h3>
+                            <p class="text-slate-500 font-medium">Parivar Seva Sanstha | April 2024 – March 2025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mt-6">
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-indigo-500"></i> Key Responsibilities</h4>
+                            <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm leading-relaxed">
+                                <li><strong>EPF Trust Management:</strong> Took over EPF responsibilities. Processed 96+ settlements, calculated interest, and managed bank coordination.</li>
+                                <li><strong>Clinic Ownership:</strong> Managed accounting & auditing for Alwar, Bikaner, and Udaipur clinics.</li>
+                                <li><strong>Statutory Reporting:</strong> Handled GSTR-9 annual return data preparation and GST notice resolution.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-amber-500"></i> Major Achievements</h4>
+                            <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm leading-relaxed">
+                                <li>Streamlined invoice processing and reconciliations for CSMP.</li>
+                                <li>Conducted comprehensive audits for Lajpat Nagar and Bikaner Clinics.</li>
+                                <li>Represented organization during Personal Hearing at GST Office regarding cancellation of old registrations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role 3: 2023-24 -->
+            <div class="relative pl-16 pb-16 group">
+                <div class="absolute left-[18px] top-0 w-6 h-6 bg-purple-600 rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-purple-200 transition-colors">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Accounts Officer</h3>
+                            <p class="text-slate-500 font-medium">Parivar Seva Sanstha | April 2023 – March 2024</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-slate-600 mb-6 text-sm">Assumed full independent charge of CSMP Accounts from Dec 2023. Transitioned from support role to decision-making role.</p>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm uppercase text-purple-600">Operational Excellence</h4>
+                            <ul class="space-y-2 text-slate-600 text-sm">
+                                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 shrink-0"></i> Conducted 7 Clinic Audits & 2 CSMP Audits.</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 shrink-0"></i> Managed notices from GST Department regarding old GSTN.</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 shrink-0"></i> Prepared data for GSTR 9 and 9C Annual Returns.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm uppercase text-purple-600">Financial Control</h4>
+                            <ul class="space-y-2 text-slate-600 text-sm">
+                                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 shrink-0"></i> Weekly sales/collection booking for Delhi, RJ, Odisha.</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 shrink-0"></i> Monthly Fund Flow preparation for CSMP units.</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 shrink-0"></i> Verified Travel Expenses & Incentive Calculations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role 4: 2022-23 -->
+            <div class="relative pl-16 pb-16 group">
+                <div class="absolute left-[18px] top-0 w-6 h-6 bg-sky-500 rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-sky-200 transition-colors">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Sr. Assistant Accounts</h3>
+                            <p class="text-slate-500 font-medium">Parivar Seva Sanstha | April 2022 – March 2023</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
+                        <li>Managed accounts for 8 clinics: Agra, Ahmedabad, Ajmer, Alwar, Bareilly, Jodhpur, Mewat, Udaipur.</li>
+                        <li><strong>Audit Initiation:</strong> Conducted my first independent audits for Karkardooma (Nov '22) and Rohini (Mar '23).</li>
+                        <li><strong>Fixed Assets:</strong> Ported opening balances of Fixed Assets into the financial software.</li>
+                        <li><strong>Budgeting:</strong> Assisted in formatting and filling target numbers for MTP/OA/Steri for 30 locations.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Role 5: 2021-22 -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-[18px] top-0 w-6 h-6 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 hover:border-slate-300 transition-colors">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Trainee / Back-Up Personnel</h3>
+                            <p class="text-slate-500 font-medium">Parivar Seva Sanstha | Nov 2021 – March 2022</p>
+                        </div>
+                    </div>
+                    <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm">
+                        <li>Learned MGRM Financial Software and Tally integration.</li>
+                        <li>Handled Day Book entries for 26 clinics and reversal entries for HO.</li>
+                        <li>Supported senior team with Salary, Consultancy, and TDS payable entries.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Projects / Case Studies -->
+    <section id="projects" class="bg-slate-900 py-20 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h2 class="text-3xl font-bold mb-12 flex items-center gap-3">
+                <i data-lucide="layers" class="w-8 h-8 text-cyan-400"></i> Key Projects & Impact Cases
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Case 1 -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 hover:bg-white/15 transition-all group">
+                    <div class="bg-red-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 text-red-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Revenue Leakage Detection</h3>
+                    <p class="text-slate-300 text-sm mb-4">Identified significant revenue shortfalls in Bhilwara (May '25) and Udaipur clinics through rigorous cash-in-hand vs. bank deposit reconciliation.</p>
+                    <span class="text-xs font-bold text-red-300 bg-red-900/30 px-2 py-1 rounded">Funds Recovered</span>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 hover:bg-white/15 transition-all group">
+                    <div class="bg-emerald-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Zero-Pending Audit Status</h3>
+                    <p class="text-slate-300 text-sm mb-4">Systematically resolved all complex queries related to SPM allocations and Freight Charges for CSMP, achieving a clean audit slate by May 20, 2025.</p>
+                    <span class="text-xs font-bold text-emerald-300 bg-emerald-900/30 px-2 py-1 rounded">100% Compliance</span>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 hover:bg-white/15 transition-all group">
+                    <div class="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-text" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">GST Litigation & Transition</h3>
+                    <p class="text-slate-300 text-sm mb-4">Managed the complex transition of GST implications on "IFA Tablets". Handled personal hearings for old GST registration cancellations successfully.</p>
+                    <span class="text-xs font-bold text-blue-300 bg-blue-900/30 px-2 py-1 rounded">Legal Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Insights Section (Interactive) -->
+    <section id="ai-insights" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="bg-white rounded-[32px] p-1 shadow-2xl border border-slate-100">
+            <div class="bg-slate-900 rounded-[30px] p-8 md:p-12 relative overflow-hidden">
+                <!-- Decorative Elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-purple-600 rounded-full filter blur-[100px] opacity-20"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-indigo-600 rounded-full filter blur-[100px] opacity-20"></div>
+
+                <div class="grid md:grid-cols-2 gap-16 relative z-10">
+                    <div class="space-y-8">
+                        <div>
+                            <div class="inline-flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-full px-3 py-1 mb-4">
+                                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                <span class="text-xs text-slate-300 font-mono">AI ANALYTICS ENGINE</span>
+                            </div>
+                            <h2 class="text-3xl font-bold text-white mb-3">Interactive Performance Analysis</h2>
+                            <p class="text-slate-400">Ask the AI to analyze my work patterns across FY 24-25 data.</p>
+                        </div>
+
+                        <!-- Chat Interface -->
+                        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 backdrop-blur-sm">
+                            <div class="flex gap-4 mb-6">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="bot" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div class="bg-slate-800 rounded-2xl rounded-tl-none p-4 text-slate-200 text-sm shadow-md flex-1 border border-slate-700" id="ai-response">
+                                    <span class="typing-cursor text-indigo-300">System Ready. Select a query to begin analysis...</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="askAI('audit')" class="px-4 py-2 bg-slate-700 hover:bg-indigo-600 text-xs text-white rounded-lg transition border border-slate-600 hover:border-indigo-500 shadow-sm">Analyze Audit Accuracy</button>
+                                <button onclick="askAI('growth')" class="px-4 py-2 bg-slate-700 hover:bg-purple-600 text-xs text-white rounded-lg transition border border-slate-600 hover:border-purple-500 shadow-sm">Career Growth Path</button>
+                                <button onclick="askAI('tech')" class="px-4 py-2 bg-slate-700 hover:bg-emerald-600 text-xs text-white rounded-lg transition border border-slate-600 hover:border-emerald-500 shadow-sm">Technical Stack</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Radar Chart -->
+                    <div class="flex flex-col justify-center bg-slate-800/50 rounded-3xl p-6 border border-slate-700">
+                        <canvas id="skillsChart"></canvas>
+                        <p class="text-center text-xs text-slate-500 mt-6 uppercase tracking-widest">Skill Proficiency Matrix (2025)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Contact & Feedback Section (NEW) -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 bg-slate-50 border-t border-slate-200">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Contact Info -->
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Consultancy & Collaboration</h2>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    Looking for expert financial consultancy? Whether it's GST Litigation, Multi-unit Accounting, or Audit preparation, I offer specialized services to streamline your organization's fiscal health.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">
+                            <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wide">Direct Line</p>
+                            <a href="tel:+917982197537" class="text-lg font-bold text-slate-900 hover:text-indigo-600 transition">+91 7982197537</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wide">Email</p>
+                            <a href="mailto:durgesh@example.com" class="text-lg font-bold text-slate-900 hover:text-purple-600 transition">durgesh.mandal@example.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Form -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500 rounded-bl-full opacity-10"></div>
+                <h3 class="text-xl font-bold text-slate-800 mb-6">Send a Message / Feedback</h3>
+                <form class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold text-slate-500 uppercase">Your Name</label>
+                            <input type="text" placeholder="John Doe" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 focus:bg-white transition">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold text-slate-500 uppercase">Phone Number</label>
+                            <input type="tel" placeholder="+91 98765 43210" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 focus:bg-white transition">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Email Address</label>
+                        <input type="email" placeholder="john@company.com" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 focus:bg-white transition">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Service Interest / Message</label>
+                        <textarea rows="3" placeholder="I am interested in GST Consultancy..." class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 focus:bg-white transition"></textarea>
+                    </div>
+                    <button type="button" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-3 rounded-lg shadow-md transition transform hover:scale-[1.02]">
+                        Send Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Durgesh Kr. Mandal</h2>
+            <p class="text-slate-500 mb-8">Senior Accounts Executive | Parivar Seva Sanstha</p>
+            <div class="flex justify-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#" class="hover:text-indigo-600 transition">LinkedIn</a>
+                <a href="mailto:durgesh@example.com" class="hover:text-indigo-600 transition">Email Me</a>
+                <a href="#" onclick="window.print()" class="hover:text-indigo-600 transition">Download PDF</a>
+            </div>
+            <p class="text-slate-400 text-xs mt-8">&copy; 2026 Durgesh Mandal. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // AI Typing Logic
+        function askAI(type) {
+            const responseBox = document.getElementById('ai-response');
+            let text = "";
+            
+            responseBox.innerHTML = '<span class="typing-cursor text-indigo-300">Processing data...</span>';
+            
+            setTimeout(() => {
+                if (type === 'audit') {
+                    text = "Analysis Complete: <strong class='text-white'>100% Audit Query Resolution Rate</strong> achieved in FY 24-25. Zero pending items for CSMP. Identified critical revenue leakages in 2 clinics.";
+                } else if (type === 'growth') {
+                    text = "Trajectory Analysis: Rapid progression from <strong class='text-white'>Trainee (2021)</strong> to <strong class='text-white'>Senior Accounts Executive (2025)</strong> handling CSMP leadership & EPF Trust.";
+                } else if (type === 'tech') {
+                    text = "Tech Stack: Advanced proficiency in <strong class='text-white'>Tally ERP 9 / Prime</strong>, <strong class='text-white'>MGRM Financial Software</strong>, and <strong class='text-white'>GST Portal</strong> operations. Expert in Excel-based financial modeling.";
+                }
+                
+                responseBox.innerHTML = '';
+                let i = 0;
+                const speed = 20;
+                function typeWriter() {
+                    if (i < text.length) {
+                        if (text.substring(i).startsWith('<')) {
+                            let tagEnd = text.indexOf('>', i);
+                            responseBox.innerHTML += text.substring(i, tagEnd + 1);
+                            i = tagEnd + 1;
+                        } else {
+                            responseBox.innerHTML += text.charAt(i);
+                            i++;
+                        }
+                        setTimeout(typeWriter, speed);
+                    }
+                }
+                typeWriter();
+            }, 600);
+        }
+
+        // Chart Config
+        const ctx = document.getElementById('skillsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Auditing', 'GST Compliance', 'Fund Mgmt', 'Tally/ERP', 'EPF Trust', 'Leadership'],
+                datasets: [{
+                    label: 'Proficiency Level',
+                    data: [98, 92, 88, 95, 90, 85],
+                    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                    borderColor: '#6366f1',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#6366f1',
+                    pointHoverBackgroundColor: '#fff'
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: { color: '#94a3b8', font: { size: 11, family: 'Outfit' } },
+                        ticks: { display: false, stepSize: 20 },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
